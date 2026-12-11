@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" data-i18n-attr="content:index.desc" content="Jorge Beltran Bravo, développeur web junior : création d'applications web modernes, performantes et responsives avec HTML, CSS, JavaScript, PHP et MySQL." />
+        <meta name="author" content="Jorge Beltran Bravo" />
+        <meta name="theme-color" content="#0a0e1a" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta property="og:title" content="Jorge Beltran Bravo | Développeur Web" />
+        <meta property="og:description" content="Portfolio de Jorge Beltran Bravo, développeur web junior." />
+        <meta property="og:type" content="website" />
+        <title data-i18n="index.title">Jorge Beltran Bravo | Développeur Web</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+        <!-- Polices Google -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+        <!-- Bibliothèques (avec contrôle d'intégrité SRI) -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" integrity="sha384-MUdXdzn1OB/0zkr4yGLnCqZ/n9ut5N7Ifes9RP2d5xKsTtcPiuiwthWczWuiqFOn" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous" />
+
+        <!-- Styles du site (chargés en dernier) -->
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+        <!-- Barre de navigation -->
+        <nav class="navbar navbar-expand-lg navbar-glass fixed-top" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-mark" aria-hidden="true">JB</span>
+                    <span class="brand-name">Jorge Beltran Bravo</span>
+                </a>
+                <!-- Sélecteur de langue + bouton du menu mobile -->
+                <div class="nav-right d-flex align-items-center gap-2 ms-auto ms-lg-3 order-lg-last">
+                    <div class="lang-switch" role="group" aria-label="Choisir la langue" data-i18n-attr="aria-label:lang.aria">
+                        <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true" class="active">FR</button>
+                        <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
+                        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+                    </div>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.toggle">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html" data-i18n="nav.home">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="aproposdemoi.html" data-i18n="nav.about">À propos de moi</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <a class="btn-ghost btn-sm-pill" href="https://www.linkedin.com/in/jorge-beltran-bravo-a00532193/" target="_blank" rel="noopener noreferrer">
+                                <img class="linkedin-logo" src="images/linkedin.webp" alt="" width="20" height="20" />
+                                LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main id="contenu">
+            <!-- Hero -->
+            <header class="hero">
+                <div class="container">
+                    <div class="profile-wrapper photo-apparait">
+                        <img class="profile-photo" src="images/foto.webp" alt="Photo de Jorge Beltran Bravo" data-i18n-attr="alt:hero.photoAlt" width="180" height="180" fetchpriority="high" />
+                    </div>
+                    <div class="status-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="hero.status">Ouvert à de nouvelles opportunités</span>
+                    </div>
+                    <h1 class="nom">Jorge <span class="text-gradient">Beltran Bravo</span></h1>
+                    <p class="hero-role">
+                        <span class="visually-hidden" data-i18n="hero.roleSr">Développeur web junior</span>
+                        <span id="metier" aria-hidden="true" data-roles='["Développeur web junior", "Développeur PHP & MySQL", "Passionné de frontend", "Créateur d’expériences web"]'>Développeur web junior</span>
+                    </p>
+                    <p class="hero-intro" data-i18n="hero.intro">Je transforme des idées en applications web modernes, performantes et responsives, avec une attention particulière portée à l’expérience utilisateur et à la qualité du code.</p>
+                    <div class="hero-actions">
+                        <a class="btn-gradient" href="contact.html">
+                            <span data-i18n="hero.ctaContact">Me contacter</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                        <a class="btn-ghost" href="aproposdemoi.html" data-i18n="hero.ctaMore">En savoir plus</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Présentation -->
+            <section id="presentation" class="section-sm">
+                <div class="container">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6" data-aos="fade-up">
+                            <span class="eyebrow" data-i18n="pres.eyebrow">Présentation</span>
+                            <h2 class="section-title" data-i18n-html="pres.title">Créer, apprendre et <span class="text-gradient">évoluer</span></h2>
+                            <p class="lead" data-i18n="pres.lead">Création d’applications web modernes, performantes et responsives avec une attention particulière portée à l’expérience utilisateur et à la qualité du code.</p>
+                            <p class="text-muted-custom mb-0" data-i18n="pres.text">Passionné par le développement web, j’aime transformer des idées en projets concrets à travers le code. Curieux, motivé et toujours en apprentissage, je développe des solutions modernes en frontend et backend tout en cherchant constamment à progresser et relever de nouveaux défis.</p>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-up">
+                            <div class="glass-card">
+                                <div class="row g-0">
+                                    <div class="col-6 stat">
+                                        <strong class="text-gradient">Front</strong>
+                                        <span data-i18n="stat.front">Interfaces responsives</span>
+                                    </div>
+                                    <div class="col-6 stat">
+                                        <strong class="text-gradient">Back</strong>
+                                        <span>PHP &amp; MySQL</span>
+                                    </div>
+                                    <div class="col-6 stat">
+                                        <strong class="text-gradient">3</strong>
+                                        <span data-i18n="stat.langs">Langues parlées</span>
+                                    </div>
+                                    <div class="col-6 stat">
+                                        <strong class="text-gradient">100%</strong>
+                                        <span data-i18n="stat.motivation">Motivation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compétences -->
+            <section class="section">
+                <div class="container">
+                    <div class="text-center mb-5" data-aos="fade-up">
+                        <span class="eyebrow" data-i18n="skills.eyebrow">Compétences</span>
+                        <h2 class="section-title" data-i18n="skills.title">Mes compétences</h2>
+                        <p class="text-muted-custom mx-auto section-intro" data-i18n="skills.intro">Technologies et outils que j’utilise pour développer des applications web modernes et efficaces.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                            <article class="glass-card hoverable">
+                                <div class="card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg>
+                                </div>
+                                <h3>Frontend</h3>
+                                <p data-i18n="skills.front.text">Des interfaces responsives, accessibles et soignées, pensées pour offrir la meilleure expérience utilisateur.</p>
+                                <ul class="tag-list">
+                                    <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>jQuery</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                            <article class="glass-card hoverable">
+                                <div class="card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+                                </div>
+                                <h3>Backend</h3>
+                                <p data-i18n="skills.back.text">Des applications complètes côté serveur et des bases de données structurées, fiables et maintenables.</p>
+                                <ul class="tag-list">
+                                    <li>PHP</li><li>MySQL</li><li>Composer</li><li>PHPMailer</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="col-md-12 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                            <article class="glass-card hoverable">
+                                <div class="card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                                </div>
+                                <h3 data-i18n="skills.quality.title">Qualité &amp; performance</h3>
+                                <p data-i18n="skills.quality.text">Optimisation des performances, bonnes pratiques de sécurité et code propre pour des solutions rapides et durables.</p>
+                                <ul class="tag-list">
+                                    <li>Responsive</li><li data-i18n="tag.performance">Performance</li><li data-i18n="tag.security">Sécurité</li><li>UX</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stack technique (carrousel) -->
+            <section class="section-sm">
+                <div class="container">
+                    <div class="text-center mb-4" data-aos="fade-up">
+                        <span class="eyebrow" data-i18n="tech.eyebrow">Technologies</span>
+                        <h2 class="section-title" data-i18n="tech.title">Stack technique du site</h2>
+                    </div>
+                    <div class="carousel-container" data-aos="fade-up" data-aos-delay="100">
+                        <div class="tech-slider">
+                            <div class="tech-item"><figure><img src="images/js.webp" alt="Logo JavaScript" width="90" height="90" loading="lazy" /><figcaption>JavaScript</figcaption></figure></div>
+                            <div class="tech-item"><figure><img src="images/php.webp" alt="Logo PHP" width="90" height="90" loading="lazy" /><figcaption>PHP</figcaption></figure></div>
+                            <div class="tech-item"><figure><img src="images/bootstrap.webp" alt="Logo Bootstrap" width="90" height="90" loading="lazy" /><figcaption>Bootstrap</figcaption></figure></div>
+                            <div class="tech-item"><figure><img src="images/jquery.webp" alt="Logo jQuery" width="90" height="90" loading="lazy" /><figcaption>jQuery</figcaption></figure></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appel à l'action -->
+            <section class="section">
+                <div class="container">
+                    <div class="cta-card" data-aos="fade-up">
+                        <h2 data-i18n="cta.title">Un projet en tête ?</h2>
+                        <p data-i18n="cta.text">Je suis à la recherche de nouvelles opportunités pour apprendre, contribuer à des projets concrets et continuer à grandir. Parlons-en&nbsp;!</p>
+                        <a class="btn-gradient" href="contact.html" data-i18n="cta.button">Démarrer la conversation</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="site-footer">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="m-0">&copy; <span class="js-year">2026</span> Jorge Beltran Bravo. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+                <ul class="footer-links">
+                    <li><a href="aproposdemoi.html" data-i18n="footer.about">À propos</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
+                    <li><a href="https://www.linkedin.com/in/jorge-beltran-bravo-a00532193/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                </ul>
+            </div>
+        </footer>
+
+        <!-- Scripts (avec contrôle d'intégrité SRI) -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" integrity="sha384-YGnnOBKslPJVs35GG0TtAZ4uO7BHpHlqJhs0XK3k6cuVb6EBtl+8xcvIIOKV5wB+" crossorigin="anonymous"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+        <script src="js/i18n.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/carousel-index.js"></script>
+        <script src="js/developpeur-web-accueil.js"></script>
+    </body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" data-i18n-attr="content:about.desc" content="À propos de Jorge Beltran Bravo : développeur web junior basé en France, au parcours atypique, passionné par la création d'expériences web modernes." />
+        <meta name="author" content="Jorge Beltran Bravo" />
+        <meta name="theme-color" content="#0a0e1a" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <title data-i18n="about.title">À propos de moi | Jorge Beltran Bravo</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous" />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+        <nav class="navbar navbar-expand-lg navbar-glass fixed-top" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-mark" aria-hidden="true">JB</span>
+                    <span class="brand-name">Jorge Beltran Bravo</span>
+                </a>
+                <!-- Sélecteur de langue + bouton du menu mobile -->
+                <div class="nav-right d-flex align-items-center gap-2 ms-auto ms-lg-3 order-lg-last">
+                    <div class="lang-switch" role="group" aria-label="Choisir la langue" data-i18n-attr="aria-label:lang.aria">
+                        <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true" class="active">FR</button>
+                        <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
+                        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+                    </div>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.toggle">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                        <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav.home">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="aproposdemoi.html" data-i18n="nav.about">À propos de moi</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <a class="btn-ghost btn-sm-pill" href="https://www.linkedin.com/in/jorge-beltran-bravo-a00532193/" target="_blank" rel="noopener noreferrer">
+                                <img class="linkedin-logo" src="images/linkedin.webp" alt="" width="20" height="20" />
+                                LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main id="contenu">
+            <header class="page-header">
+                <div class="container" data-aos="fade-up">
+                    <span class="eyebrow" data-i18n="about.eyebrow">À propos</span>
+                    <h1 data-i18n-html="about.h1">À propos de <span class="text-gradient">moi</span></h1>
+                    <p data-i18n="about.lead">Développeur web junior basé en France, passionné par la création d’expériences web modernes, rapides et intuitives.</p>
+                </div>
+            </header>
+
+            <section class="pb-5">
+                <div class="container">
+                    <div class="row g-4 g-lg-5">
+                        <!-- Texte -->
+                        <div class="col-lg-7" data-aos="fade-up">
+                            <div class="glass-card about-text">
+                                <p data-i18n="about.p1">J’aime transformer des idées en interfaces concrètes en combinant design, logique et code propre.</p>
+                                <p data-i18n="about.p2">Mon parcours est atypique : après des études en administration et finance et une première expérience dans le secteur bancaire, j’ai choisi de me réorienter vers le développement web, un domaine qui correspond davantage à ma façon de penser et de créer.</p>
+                                <p data-i18n="about.p3">Aujourd’hui, je travaille avec HTML, CSS, JavaScript, PHP et MySQL, et je construis des projets personnels pour progresser chaque jour. J’accorde beaucoup d’importance à la simplicité, aux performances et à l’expérience utilisateur.</p>
+                                <p class="mb-0" data-i18n="about.p4">En constante évolution, je cherche à rejoindre un environnement stimulant où je pourrai apprendre rapidement, contribuer à des projets concrets et continuer à grandir en tant que développeur.</p>
+                            </div>
+                        </div>
+
+                        <!-- Infos clés -->
+                        <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                            <ul class="info-list">
+                                <li class="info-item">
+                                    <span class="emoji" aria-hidden="true">📍</span>
+                                    <div><strong data-i18n="info.location">Localisation</strong><span data-i18n="info.locationVal">France</span></div>
+                                </li>
+                                <li class="info-item">
+                                    <span class="emoji" aria-hidden="true">🛠</span>
+                                    <div><strong data-i18n="info.tech">Technologies préférées</strong><span>PHP, JavaScript, MySQL</span></div>
+                                </li>
+                                <li class="info-item">
+                                    <span class="emoji" aria-hidden="true">🌐</span>
+                                    <div><strong data-i18n="info.langs">Langues</strong><span data-i18n="info.langsVal">Espagnol, Français et Anglais</span></div>
+                                </li>
+                                <li class="info-item">
+                                    <span class="emoji" aria-hidden="true">🎯</span>
+                                    <div><strong data-i18n="info.goal">Objectif</strong><span data-i18n="info.goalVal">Concevoir des applications web performantes, fiables et adaptées aux besoins des utilisateurs</span></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parcours -->
+            <section class="section">
+                <div class="container">
+                    <div class="row g-5 align-items-center">
+                        <div class="col-lg-5" data-aos="fade-up">
+                            <span class="eyebrow" data-i18n="path.eyebrow">Parcours</span>
+                            <h2 class="section-title" data-i18n-html="path.title">Un parcours <span class="text-gradient">atypique</span></h2>
+                            <p class="text-muted-custom" data-i18n="path.text">De la finance au code : une reconversion choisie, qui m’apporte rigueur, sens de l’organisation et compréhension des besoins métier.</p>
+                        </div>
+                        <div class="col-lg-7" data-aos="fade-up">
+                            <div class="glass-card">
+                                <ol class="timeline">
+                                    <li>
+                                        <h3 data-i18n="tl.1.t">Études en administration et finance</h3>
+                                        <p data-i18n="tl.1.d">Une base solide en gestion, en analyse et en rigueur.</p>
+                                    </li>
+                                    <li>
+                                        <h3 data-i18n="tl.2.t">Première expérience dans le secteur bancaire</h3>
+                                        <p data-i18n="tl.2.d">Découverte du monde professionnel et des exigences de fiabilité.</p>
+                                    </li>
+                                    <li>
+                                        <h3 data-i18n="tl.3.t">8 ans d’expérience dans la logistique</h3>
+                                        <p data-i18n="tl.3.d">Habitué à travailler sous pression, à gérer les priorités et à prendre des décisions rapides et efficaces.</p>
+                                    </li>
+                                    <li class="current">
+                                        <h3 data-i18n="tl.4.t">Reconversion vers le développement web</h3>
+                                        <p data-i18n="tl.4.d">HTML, CSS, JavaScript, PHP et MySQL : des projets personnels pour progresser chaque jour.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pb-5 mb-4">
+                <div class="container">
+                    <div class="cta-card" data-aos="fade-up">
+                        <h2 data-i18n="cta2.title">Envie de travailler ensemble ?</h2>
+                        <p data-i18n="cta2.text">Je serais ravi d’échanger sur votre projet ou une opportunité.</p>
+                        <a class="btn-gradient" href="contact.html" data-i18n="cta2.button">Me contacter</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="m-0">&copy; <span class="js-year">2026</span> Jorge Beltran Bravo. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="footer.home">Accueil</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
+                    <li><a href="https://www.linkedin.com/in/jorge-beltran-bravo-a00532193/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                </ul>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+        <script src="js/i18n.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>
