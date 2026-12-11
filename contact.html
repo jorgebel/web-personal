@@ -7,6 +7,7 @@
         <meta name="author" content="Jorge Beltran Bravo" />
         <meta name="theme-color" content="#0a0e1a" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
         <title data-i18n="contact.title">Contact | Jorge Beltran Bravo</title>
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
 
@@ -87,15 +88,19 @@
                         <!-- Formulaire -->
                         <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
                             <div class="glass-card">
-                                <form id="contactForm" action="contact.php" method="POST" class="contact-form" novalidate>
+                                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="contact-form" novalidate>
 
-                                    <!-- Jeton anti-CSRF (rempli par js/formulaire.js) -->
-                                    <input type="hidden" name="csrf_token" id="csrf_token" value="" />
+                                    <!-- Envoi via Web3Forms (GitHub Pages n'exécute pas de PHP).
+                                         Clé d'accès à obtenir sur https://web3forms.com : elle est publique
+                                         par conception et permet seulement d'envoyer des messages vers ma boîte mail. -->
+                                    <input type="hidden" name="access_key" value="TU_CLAVE_DE_WEB3FORMS" />
+                                    <input type="hidden" name="subject" value="Nouveau message portfolio" />
+                                    <input type="hidden" name="from_name" value="Portfolio - Contact" />
 
                                     <!-- Champ piège anti-spam : ne pas remplir -->
                                     <div class="hp-field" aria-hidden="true">
                                         <label for="website" data-i18n="form.hp">Ne pas remplir</label>
-                                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                                        <input type="text" id="website" name="botcheck" tabindex="-1" autocomplete="off" />
                                     </div>
 
                                     <div class="row g-3">
@@ -143,7 +148,7 @@
                                         <span class="button-label" data-i18n="form.submit">Envoyer le message</span>
                                     </button>
 
-                                    <p class="form-note" data-i18n="form.note">Vos données sont uniquement utilisées pour répondre à votre message et ne sont jamais transmises à des tiers.</p>
+                                    <p class="form-note" data-i18n="form.note">Votre message est transmis de façon sécurisée via le service Web3Forms. Vos données sont uniquement utilisées pour vous répondre.</p>
                                 </form>
                             </div>
                         </div>

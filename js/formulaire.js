@@ -1,17 +1,24 @@
-/* Formulaire de contact : validation côté client, jeton CSRF et envoi en AJAX */
+/* Formulaire de contact : validation côté client et envoi en AJAX via Web3Forms.
+   GitHub Pages n'exécute pas de PHP : le message est transmis à Web3Forms, qui
+   l'envoie par e-mail. La clé d'accès se trouve dans contact.html (champ caché
+   "access_key") ; elle est publique par conception. */
 (function () {
     "use strict";
 
     const form = document.getElementById("contactForm");
     if (!form) return;
 
+    const ENDPOINT = "https://api.web3forms.com/submit";
+    const CLE_EXEMPLE = "TU_CLAVE_DE_WEB3FORMS";
+    const MIN_SECONDES_AVANT_ENVOI = 3; // un humain met plus de 3 s à remplir le formulaire
+
     const toast = document.getElementById("toast");
     const button = form.querySelector("button[type='submit']");
     const buttonLabel = button.querySelector(".button-label");
-    const csrfInput = document.getElementById("csrf_token");
     const message = document.getElementById("message");
     const counter = document.getElementById("message-counter");
     const MAX_MESSAGE = 2000;
+    const ouverture = Date.now();
 
     // Traduction d'un message (js/i18n.js). Sans i18n.js, on garde le français.
     const FR = {
@@ -28,7 +35,6 @@
         "form.network": "Connexion impossible au serveur ✖"
     };
     const t = (cle) => (window.I18N ? window.I18N.t(cle) : FR[cle] || cle);
-    const langue = () => (window.I18N ? window.I18N.langue() : "fr");
 
     let toastTimer = null;
 
@@ -38,24 +44,6 @@
         toast.className = "toast-notif " + (type === "success" ? "success" : "error") + " show";
         toastTimer = setTimeout(() => toast.classList.remove("show"), 5000);
     }
-
-    // ---- Jeton CSRF ----
-    async function chargerJeton() {
-        try {
-            const response = await fetch("contact.php?action=token", {
-                method: "GET",
-                credentials: "same-origin",
-                headers: { "Accept": "application/json" }
-            });
-            const data = await response.json();
-            if (data && typeof data.token === "string") {
-                csrfInput.value = data.token;
-            }
-        } catch (e) {
-            // Le serveur refusera l'envoi sans jeton ; l'erreur sera affichée à ce moment-là
-        }
-    }
-    chargerJeton();
 
     // ---- Compteur de caractères ----
     function majCompteur() {
@@ -110,6 +98,17 @@
         buttonLabel.textContent = etat ? t("form.sending") : t("form.submit");
     }
 
+    function reinitialiser() {
+        form.reset();
+        majCompteur();
+        Object.keys(regles).forEach((n) => {
+            form.elements[n].classList.remove("is-invalid");
+            form.elements[n].removeAttribute("aria-invalid");
+        });
+    }
+
+    const valeur = (nomChamp) => form.elements[nomChamp].value.trim();
+
     // ---- Envoi ----
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -121,43 +120,49 @@
             return;
         }
 
-        if (!csrfInput.value) {
-            await chargerJeton();
+        // Anti-spam : champ piège rempli ou envoi trop rapide.
+        // On affiche un faux succès pour ne pas renseigner les robots, et rien n'est envoyé.
+        if (valeur("botcheck") !== "" || Date.now() - ouverture < MIN_SECONDES_AVANT_ENVOI * 1000) {
+            showToast(t("form.success"), "success");
+            reinitialiser();
+            return;
+        }
+
+        const cleAcces = valeur("access_key");
+        if (cleAcces === "" || cleAcces === CLE_EXEMPLE) {
+            console.error("Formulaire : ajoutez votre clé Web3Forms dans contact.html (champ access_key).");
+            showToast(t("form.error"), "error");
+            return;
         }
 
         setLoading(true);
 
-        const donnees = new FormData(form);
-        donnees.append("lang", langue()); // le serveur répond dans la langue choisie
+        // Supprime tout retour à la ligne (protection contre l'injection d'en-têtes)
+        const nomComplet = (valeur("prenom") + " " + valeur("nom")).replace(/[\r\n]/g, "");
+
+        const donnees = {
+            access_key: cleAcces,
+            subject: valeur("subject") + " - " + nomComplet,
+            from_name: valeur("from_name"),
+            name: nomComplet,
+            email: valeur("email"),          // Web3Forms l'utilise comme adresse de réponse
+            phone: valeur("telephone") || "-",
+            message: valeur("message")
+        };
 
         try {
-            const response = await fetch("contact.php", {
+            const response = await fetch(ENDPOINT, {
                 method: "POST",
-                credentials: "same-origin",
-                headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" },
-                body: donnees
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(donnees)
             });
-
-            const contentType = response.headers.get("Content-Type") || "";
-            const data = contentType.includes("application/json") ? await response.json() : null;
+            const data = await response.json().catch(() => null);
 
             if (response.ok && data && data.success) {
-                showToast(data.message || t("form.success"), "success");
-                form.reset();
-                majCompteur();
-                Object.keys(regles).forEach((n) => {
-                    form.elements[n].classList.remove("is-invalid");
-                    form.elements[n].removeAttribute("aria-invalid");
-                });
+                showToast(t("form.success"), "success");
+                reinitialiser();
             } else {
-                showToast((data && data.message) || t("form.error"), "error");
-            }
-
-            // Nouveau jeton après chaque tentative (le jeton est à usage unique)
-            if (data && typeof data.token === "string") {
-                csrfInput.value = data.token;
-            } else {
-                chargerJeton();
+                showToast(t("form.error"), "error");
             }
         } catch (error) {
             showToast(t("form.network"), "error");

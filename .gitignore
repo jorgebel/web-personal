@@ -3,20 +3,17 @@
 # --------------------------------------------------------------------------
 .env
 .env.*
-!.env.example
 
 # --------------------------------------------------------------------------
-# Dependencias PHP: se reinstalan en el servidor con `composer install`
-# (se conserva solo el .htaccess que bloquea el acceso web)
+# Antiguo formulario en PHP: GitHub Pages no ejecuta PHP.
+# El formulario usa ahora Web3Forms (ver js/formulaire.js).
+# Estos ficheros se quedan solo en local.
 # --------------------------------------------------------------------------
-/vendor/*
-!/vendor/.htaccess
-
-# --------------------------------------------------------------------------
-# Datos generados en el servidor (límite de envíos del formulario)
-# --------------------------------------------------------------------------
-/storage/*
-!/storage/.htaccess
+/contact.php
+/composer.json
+/composer.lock
+/vendor/
+/storage/
 
 # --------------------------------------------------------------------------
 # Copia de seguridad antigua (contiene un registro de IPs)
@@ -32,3 +29,4 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+.claude/
