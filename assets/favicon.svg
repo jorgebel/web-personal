@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f46e5"/>
-      <stop offset="1" stop-color="#0891b2"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16.8" fill="url(#g)"/>
-  <text x="32" y="33" fill="#fff" font-family="Inter, 'Segoe UI', system-ui, Arial, sans-serif" font-size="30" font-weight="800" text-anchor="middle" dominant-baseline="central">JB</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6.500 -4 108 108">
+  <!-- Même monogramme que logo.svg, sur fond blanc pour rester visible dans un navigateur sombre -->
+  <!-- En très petit (onglet), le filet intérieur est masqué pour garder un tracé net -->
+  <style>@media (max-width: 24px) { .filet { display: none } }</style>
+  <rect x="-6.500" y="-4" width="108" height="108" rx="10" fill="#fff"/>
+  <g fill="none" stroke-linejoin="miter">
+    <path d="M8 66V70A18 18 0 0 0 44 70V10H62A19 19 0 0 1 62 48H44M62 48H66A21 21 0 0 1 66 90H54" stroke="#0f172a" stroke-width="13"/>
+    <path class="filet" d="M8 65V70A18 18 0 0 0 44 70V10H62A19 19 0 0 1 62 48H44M62 48H66A21 21 0 0 1 66 90H53" stroke="#fff" stroke-width="2.4"/>
+  </g>
 </svg>

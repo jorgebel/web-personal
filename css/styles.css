@@ -201,16 +201,11 @@ p {
     color: var(--text) !important;
 }
 
+/* Monogramme JB (assets/logo.svg) */
 .brand-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: var(--accent-gradient);
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 800;
+    flex: none;
+    width: 46px;
+    height: 46px;
 }
 
 .navbar-glass .nav-link {
@@ -277,14 +272,13 @@ p {
 /* Mobile : logo, sélecteur et menu tiennent sur une seule ligne */
 @media (max-width: 575.98px) {
     .navbar-brand {
-        gap: 0.5rem;
+        gap: 0.4rem;
         font-size: 0.95rem;
-        margin-right: 0.5rem;
+        margin-right: 0.25rem;
     }
     .brand-mark {
-        width: 34px;
-        height: 34px;
-        font-size: 0.8rem;
+        width: 36px;
+        height: 36px;
     }
     .lang-switch button {
         min-width: 30px;

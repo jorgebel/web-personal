@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 95 96">
+  <!-- Monogramme JB : les deux lettres partagent le même fût, avec un filet intérieur -->
+  <g fill="none" stroke-linejoin="miter">
+    <path d="M8 66V70A18 18 0 0 0 44 70V10H62A19 19 0 0 1 62 48H44M62 48H66A21 21 0 0 1 66 90H54" stroke="#0f172a" stroke-width="13"/>
+    <path d="M8 65V70A18 18 0 0 0 44 70V10H62A19 19 0 0 1 62 48H44M62 48H66A21 21 0 0 1 66 90H53" stroke="#fff" stroke-width="2.4"/>
+  </g>
+</svg>
